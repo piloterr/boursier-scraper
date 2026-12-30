@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node article.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html",
+  "query": "https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/boursier/article?${params}`, {

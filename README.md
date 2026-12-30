@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Boursier.com Scraper API by Piloterr – scrape Boursier.com data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=boursier-scraper"><img src="images/banner.png" alt="Boursier.com Scraper API by Piloterr – scrape Boursier.com data as JSON" width="100%"></a>
 </p>
 
 # Boursier.com Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=boursier-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Boursier.com Scraper API** lets you extract public data from Boursier.com as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Boursier.com Article API** — Read one Boursier.com story: headline, byline, timestamps, and paragraphs.
-- **Boursier.com Search API** — List Boursier.com stories from the front page or a keyword.
+- **Boursier.com Article API** — Returns a Boursier.com French financial news article from its URL: title, summary, image and text, for market monitoring.
+- **Boursier.com Search API** — Lists Boursier.com French market headlines and links from the front page, a section URL or a title keyword, for news watch.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Boursier.com Article API](#boursiercom-article-api) | `/v2/boursier/article` | 100 | Read one Boursier.com story |
-| [Boursier.com Search API](#boursiercom-search-api) | `/v2/boursier/search` | 100 | List Boursier.com stories from the front page or a keyword. |
+| [Boursier.com Article API](#boursiercom-article-api) | `/v2/boursier/article` | 100 | Returns a Boursier.com French financial news article from its URL |
+| [Boursier.com Search API](#boursiercom-search-api) | `/v2/boursier/search` | 100 | Lists Boursier.com French market headlines and links from the front page, a section URL or a title keyword, for news watch. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=boursier-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Boursier.com Article API
 
-Read one Boursier.com story: headline, byline, timestamps, and paragraphs.
+Returns a Boursier.com French financial news article from its URL: title, summary, image and text, for market monitoring.
 
 `GET | POST https://api.piloterr.com/v2/boursier/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Boursier.com story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Boursier.com article URL. |
+| `query` | string | ✅ | Full URL of a Boursier.com article, or its path starting with a slash. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/boursier/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html",
+        "query": "https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html",
     },
     timeout=120,
 )
@@ -90,7 +90,7 @@ type BoursierComArticle = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html",
+  "query": "https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/boursier/article?${params}`, {
@@ -111,7 +111,7 @@ POST https://api.piloterr.com/v2/boursier/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html"}
+{"query": "https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html"}
 ```
 </details>
 
@@ -121,14 +121,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html",
-  "title": "Nvidia reporte son dépôt 10-Q des comptes trimestriels. Est-ce gravissime ?",
-  "image_url": "https://cdn-static.boursier.com/illustrations/photos/l_jensenhuang5122687877.jpg",
+  "url": "https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html",
+  "title": "Coinbase piratée pour Noël",
+  "image_url": "https://cdn-static.boursier.com/illustrations/photos/l_coinbase-2026.jpg",
   "paragraphs": [
-    "Plateforme régulée, avec les frais les moins chers du marché.",
-    "Par Jean-Noël Legalland Publié le 05/12/2026 à 11h41"
+    "Par La Rédaction Publié le 28/12/2026 à 14h04",
+    "Des pirates informatiques auraient exploité une faille dans son système de traitement des dépôts pour dérober des fonds appartenant à l'e…"
   ],
-  "description": "Conseils et cours de l'action Nvidia - NVDA - US67066G1040. Retrouvez nos infos exclusives, l'historique de cotation."
+  "description": "Conseils et cours de l'action COINBASE GLB RG-A - COIN - US19260Q1076. Retrouvez nos infos exclusives, l'historique de cotation."
 }
 ```
 
@@ -136,15 +136,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
+| `url` | string | URL of the article page that was read. |
+| `title` | string | Article headline, in French. |
+| `image_url` | string | URL of the main illustration. |
+| `paragraphs` | string[] | Text lines of the page in order, including byline and promotional lines. |
+| `description` | string | Page summary: the standfirst, or a stock presentation text on company news. |
 
 ## Boursier.com Search API
 
-List Boursier.com stories from the front page or a keyword.
+Lists Boursier.com French market headlines and links from the front page, a section URL or a title keyword, for news watch.
 
 `GET | POST https://api.piloterr.com/v2/boursier/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -152,8 +152,8 @@ List Boursier.com stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Boursier.com URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword filtering front-page headlines, a Boursier.com page URL, or empty for the front page. |
+| `page` | number | — | Page number of 20 results, starting at 1. |
 
 ### Python example
 
@@ -166,7 +166,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/boursier/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.boursier.com",
+        "query": "https://www.boursier.com/actualites/economie",
     },
     timeout=120,
 )
@@ -183,7 +183,6 @@ type BoursierComSearch = {
   results?: {
     url?: string;
     title?: string;
-    image_url?: string;
   }[];
   pagination?: {
     next?: unknown;
@@ -195,7 +194,7 @@ type BoursierComSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.boursier.com",
+  "query": "https://www.boursier.com/actualites/economie",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/boursier/search?${params}`, {
@@ -216,7 +215,7 @@ POST https://api.piloterr.com/v2/boursier/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.boursier.com"}
+{"query": "https://www.boursier.com/actualites/economie"}
 ```
 </details>
 
@@ -228,17 +227,20 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html",
-      "title": "Nvidia reporte son dépôt 10-Q des comptes trimestriels. Est-ce gravissime ?",
-      "image_url": "https://cdn-static.boursier.com/illustrations/photos/l_jensenhuang5122687877.jpg"
+      "url": "https://www.boursier.com/actualites/news/cryptomonnaies-le-bitcoin-vaut-il-toujours-le-coup-998790.html",
+      "title": "Cryptomonnaies : le Bitcoin vaut-il toujours le coup ?"
+    },
+    {
+      "url": "https://www.boursier.com/actualites/news/bitcoin-ethereum-stablecoins-dans-quelle-cryptomonnaie-investir-en-2026-2027-999708.html",
+      "title": "Bitcoin, Ethereum, stablecoins... Dans quelle cryptomonnaie investir en 2026-2027 ?"
     }
   ],
   "pagination": {
     "next": null,
     "page": 1,
-    "per_page": 20,
-    "total_pages": 2,
-    "total_results": 40
+    "per_page": 2,
+    "total_pages": 1,
+    "total_results": 2
   }
 }
 ```
@@ -247,11 +249,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Headlines of the page, each with title, url and, when shown, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (number returned), total_results, total_pages and next, always null here. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -285,7 +286,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Boursier.com plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Boursier.com plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=boursier-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -301,11 +302,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/boursier/article` **100**, `/v2/boursier/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/boursier/article` **100**, `/v2/boursier/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=boursier-scraper) for plans.
 
 ### What data does the Boursier.com API return?
 
-Each endpoint returns structured JSON: **Boursier.com Article** — `url`, `title`, `image_url`, `paragraphs`, `description`; **Boursier.com Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **Boursier.com Article** — `url`, `title`, `image_url`, `paragraphs`, `description`; **Boursier.com Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Boursier.com results?
 
@@ -344,20 +345,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=boursier-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=boursier-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=boursier-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=boursier-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Boursier.com is a trademark of its respective owner. This repository is not affiliated with or endorsed by Boursier.com. Examples are released under the MIT license.</sub>

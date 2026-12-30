@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html");
+    "query=" + Uri.EscapeDataString("https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/boursier/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

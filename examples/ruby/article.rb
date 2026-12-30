@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/boursier/article")
-uri.query = URI.encode_www_form('query' => 'https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html')
+uri.query = URI.encode_www_form('query' => 'https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

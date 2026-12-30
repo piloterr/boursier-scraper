@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.boursier.com/actions/actualites/news/nvidia-reporte-son-depot-10-q-des-comptes-trimestriels-est-ce-gravissime-999673.html")
+	params.Set("query", "https://www.boursier.com/actions/actualites/news/coinbase-piratee-pour-noel-1001076.html")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/boursier/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
